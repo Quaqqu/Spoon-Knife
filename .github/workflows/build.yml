@@ -1,0 +1,27 @@
+name: Lab13
+
+on:
+  push:
+    branches:
+      - ino_dev
+
+jobs:
+  build-and-store:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pobranie kodu
+        uses: actions/checkout@v4
+
+      - name: Zbuduj aplikacje
+        run: |
+          echo "Rozpoczynam przygotowanie plikow..."
+          mkdir build_output
+          cp index.html build_output/
+
+      - name: Upload artefaktu
+        uses: actions/upload-artifact@v4
+        with:
+          name: gotowy-artefakt
+          path: build_output/
+          retention-days: 5
